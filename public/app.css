@@ -32046,26 +32046,49 @@ body.font-dinnextltarabic-regular .btn--add-to-cart {
   background: #fff;
   color: #1d1d1b;
 }
-/* Utility bar */
+/* =========================================
+   Tabaseera Utility Bar
+   ========================================= */
 .tabaseera-utility-bar {
   display: none;
-  min-height: 38px;
+  min-height: 46px;
   background: #faf9f7;
   border-bottom: 1px solid rgba(29, 29, 27, 0.06);
 }
 .tabaseera-utility-inner {
-  min-height: 38px;
-  display: flex;
+  min-height: 46px;
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(280px, 500px) minmax(260px, 1fr);
   align-items: center;
-  justify-content: space-between;
+  grid-gap: 24px;
   gap: 24px;
   font-size: 12px;
 }
-.tabaseera-utility-start,
-.tabaseera-utility-end {
+.tabaseera-utility-pages {
+  min-width: 0;
+  display: flex;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.tabaseera-utility-pages salla-menu {
+  width: 100%;
+}
+.tabaseera-utility-search {
+  width: 100%;
+}
+.tabaseera-utility-search salla-search {
+  width: 100%;
+}
+.tabaseera-utility-meta {
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: flex-end;
+  gap: 18px;
+  white-space: nowrap;
+}
+.tabaseera-utility-meta salla-contacts {
+  flex: 0 1 auto;
 }
 .tabaseera-scope-button {
   display: flex;
@@ -32076,10 +32099,11 @@ body.font-dinnextltarabic-regular .btn--add-to-cart {
   background: transparent;
   color: inherit;
   font-size: inherit;
-  transition: opacity 0.2s ease;
 }
-.tabaseera-scope-button:hover {
-  opacity: 0.65;
+@media (min-width: 1024px) {
+  .tabaseera-utility-bar {
+    display: block;
+  }
 }
 /* Main header */
 .tabaseera-main-header {

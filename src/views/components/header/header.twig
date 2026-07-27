@@ -17,46 +17,53 @@
   <div class="tabaseera-utility-bar">
     <div class="container tabaseera-utility-inner">
 
-      <div class="tabaseera-utility-start">
+  <div class="tabaseera-utility-pages">
+    {% if important_links %}
+      <salla-menu
+        data-testid="store-header-topnav"
+        source="footer"
+        topnav
+      ></salla-menu>
+    {% endif %}
+  </div>
 
-        {% if important_links %}
-          <salla-menu
-            data-testid="store-header-topnav"
-            source="footer"
-            topnav
-          ></salla-menu>
-        {% endif %}
+  <div class="tabaseera-utility-search">
+    <salla-search
+      data-testid="store-header-utility-search"
+      inline
+      oval
+      height="38"
+    ></salla-search>
+  </div>
 
-        {% if store.scope %}
-          <button
-            class="tabaseera-scope-button"
-            type="button"
-            onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})"
-          >
-            <i class="sicon-location"></i>
-            <span>{{ store.scope.name }}</span>
-          </button>
-        {% endif %}
+  <div class="tabaseera-utility-meta">
 
-      </div>
+    <salla-contacts
+      data-testid="store-header-contacts"
+      is-header
+    ></salla-contacts>
 
-      <div class="tabaseera-utility-end">
+    {% if store.scope %}
+      <button
+        class="tabaseera-scope-button"
+        type="button"
+        onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})"
+      >
+        <i class="sicon-location"></i>
+        <span>{{ store.scope.name }}</span>
+      </button>
+    {% endif %}
 
-        <salla-contacts
-          data-testid="store-header-contacts"
-          is-header
-        ></salla-contacts>
+    {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+      <salla-localization-modal
+        data-testid="store-header-localization"
+        show-trigger
+      ></salla-localization-modal>
+    {% endif %}
 
-        {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-          <salla-localization-modal
-            data-testid="store-header-localization"
-            show-trigger
-          ></salla-localization-modal>
-        {% endif %}
+  </div>
 
-      </div>
-
-    </div>
+</div>
   </div>
 
   {# =========================================
