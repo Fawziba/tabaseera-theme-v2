@@ -1,22 +1,24 @@
 {#
-| Variable         | Type    | Description                     |
-|------------------|---------|---------------------------------|
-| cart             | object  |                                 |
-| cart.items_count | int     |                                 |
-| cart.total       | string  | Formatted total ex: "١٠٠ ر.س"   |
+| Tabaseera Premium Header
+| Desktop: Utility bar + Main header + Navigation
+| Mobile: Menu + Centered logo + User and cart
 #}
 
 {% set important_links = theme.settings.get('important_links') %}
 
-<header data-testid="store-header" class="store-header">
+<header
+  data-testid="store-header"
+  class="store-header tabaseera-header"
+>
 
-  {# Top Nav #}
-  <div class="top-navbar">
-    <div class="container flex justify-between">
+  {# =========================================
+     Desktop utility bar
+     ========================================= #}
+  <div class="tabaseera-utility-bar">
+    <div class="container tabaseera-utility-inner">
 
-      <div class="flex-1 flex items-center gap-2">
+      <div class="tabaseera-utility-start">
 
-        {# Footer Menu #}
         {% if important_links %}
           <salla-menu
             data-testid="store-header-topnav"
@@ -25,122 +27,149 @@
           ></salla-menu>
         {% endif %}
 
-        {# Language & Currency Component #}
-        <div class="header-buttons">
-          {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-            <salla-localization-modal
-              data-testid="store-header-localization"
-              show-trigger
-            ></salla-localization-modal>
-          {% endif %}
-        </div>
-
-        {# Scopes | Branches #}
         {% if store.scope %}
           <button
-            class="btn--rounded-gray"
+            class="tabaseera-scope-button"
+            type="button"
             onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})"
           >
-            <i class="sicon-location rtl:ml-1 ltr:mr-1"></i>
-            {{ store.scope.name }}
+            <i class="sicon-location"></i>
+            <span>{{ store.scope.name }}</span>
           </button>
         {% endif %}
 
-        {# Search bar #}
-        <div class="header-search flex-1">
-          <salla-search
-            data-testid="store-header-search"
-            inline
-            oval
-            height="36"
-          ></salla-search>
-        </div>
-
       </div>
 
-      <salla-contacts
-        data-testid="store-header-contacts"
-        is-header
-      ></salla-contacts>
+      <div class="tabaseera-utility-end">
+
+        <salla-contacts
+          data-testid="store-header-contacts"
+          is-header
+        ></salla-contacts>
+
+        {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+          <salla-localization-modal
+            data-testid="store-header-localization"
+            show-trigger
+          ></salla-localization-modal>
+        {% endif %}
+
+      </div>
 
     </div>
   </div>
 
-  {# Main Nav #}
+  {# =========================================
+     Main header
+     ========================================= #}
   <div
     id="mainnav"
-    class="main-nav-container shadow-default bg-white flex items-center"
+    class="main-nav-container tabaseera-main-header"
   >
-    <div class="inner bg-inherit w-full">
+    <div class="container">
 
-      <div class="container">
-        <div class="tabaseera-header-row">
+      <div class="tabaseera-main-header__inner">
 
-          {# Mobile menu / Desktop navigation #}
-          <div class="tabaseera-header-side tabaseera-header-side--start">
+        {# Right side: Mobile menu / Desktop search #}
+        <div class="tabaseera-header-actions tabaseera-header-actions--start">
 
-            <a
-              data-testid="store-header-mobile-toggle"
-              class="lg:hidden mburger mburger--collapse leading-none"
-              href="#mobile-menu"
-              aria-label="فتح القائمة"
-            >
-              <i class="sicon-menu text-2xl"></i>
-            </a>
-
-            <div class="hidden lg:block">
-              <custom-main-menu></custom-main-menu>
-            </div>
-
-          </div>
-
-          {# Store logo #}
           <a
-            data-testid="store-header-logo"
-            class="navbar-brand tabaseera-header-logo"
-            href="{{ store.url }}"
+            data-testid="store-header-mobile-toggle"
+            class="tabaseera-mobile-menu lg:hidden mburger mburger--collapse"
+            href="#mobile-menu"
+            aria-label="فتح القائمة"
           >
-            <img
-              fetchpriority="high"
-              width="175"
-              height="80"
-              loading="eager"
-              src="{{ store.logo|cdn(175) }}"
-              alt="{{ store.name }} logo"
-            >
-
-            {% if is_page('index') %}
-              <h1 class="sr-only">{{ store.name }}</h1>
-            {% else %}
-              <h2 class="sr-only">{{ store.name }}</h2>
-            {% endif %}
+            <i class="sicon-menu"></i>
           </a>
 
-          {# User and cart #}
-          <div class="tabaseera-header-side tabaseera-header-side--end">
-
-            <salla-user-menu
-              data-testid="store-header-user-menu"
-              avatar-only
-              show-header
-              show-trigger
-            ></salla-user-menu>
-
-            <salla-cart-summary
-              data-testid="store-header-cart"
-              class="tabaseera-header-cart"
-            >
-              <i
-                slot="icon"
-                class="header-btn__icon icon sicon-shopping-bag"
-              ></i>
-            </salla-cart-summary>
-
+          <div class="tabaseera-desktop-search hidden lg:block">
+            <salla-search
+              data-testid="store-header-search"
+              inline
+              oval
+              height="44"
+            ></salla-search>
           </div>
 
         </div>
+
+        {# Center logo #}
+        <a
+          data-testid="store-header-logo"
+          class="navbar-brand tabaseera-logo"
+          href="{{ store.url }}"
+          aria-label="{{ store.name }}"
+        >
+          <img
+            fetchpriority="high"
+            loading="eager"
+            width="180"
+            height="90"
+            src="{{ store.logo|cdn(300) }}"
+            alt="{{ store.name }} logo"
+          >
+
+          {% if is_page('index') %}
+            <h1 class="sr-only">{{ store.name }}</h1>
+          {% else %}
+            <h2 class="sr-only">{{ store.name }}</h2>
+          {% endif %}
+        </a>
+
+        {# Left side: User, wishlist and cart #}
+        <div class="tabaseera-header-actions tabaseera-header-actions--end">
+
+          <salla-user-menu
+            data-testid="store-header-user-menu"
+            avatar-only
+            show-header
+            show-trigger
+          ></salla-user-menu>
+
+          <a
+            class="tabaseera-wishlist-button hidden lg:flex"
+            href="{{ link('wishlist') }}"
+            aria-label="المفضلة"
+          >
+            <i class="sicon-heart"></i>
+          </a>
+
+          <salla-cart-summary
+            data-testid="store-header-cart"
+            class="tabaseera-cart"
+          >
+            <i
+              slot="icon"
+              class="header-btn__icon icon sicon-shopping-bag"
+            ></i>
+          </salla-cart-summary>
+
+        </div>
+
       </div>
 
+      {# Mobile search #}
+      <div class="tabaseera-mobile-search lg:hidden">
+        <salla-search
+          data-testid="store-header-mobile-search"
+          inline
+          oval
+          height="42"
+        ></salla-search>
+      </div>
+
+    </div>
+  </div>
+
+  {# =========================================
+     Desktop categories navigation
+     Hidden completely on mobile
+     ========================================= #}
+  <div class="tabaseera-desktop-navigation hidden lg:block">
+    <div class="container">
+      <div class="tabaseera-desktop-navigation__inner">
+        <custom-main-menu></custom-main-menu>
+      </div>
     </div>
   </div>
 
