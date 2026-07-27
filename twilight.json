@@ -1,10 +1,10 @@
 {
     "name": {
-        "ar": "رائد",
-        "en": "Theme Raed"
+        "ar": "تبصرة",
+        "en": "tabaseera"
     },
-    "repository": "https://github.com/SallaApp/theme-raed",
-    "author_email": "support@salla.sa",
+    "repository": "https://github.com/Fawziba/tabaseera-theme-v2",
+    "author_email": "fawzibawazeer@gmail.com",
     "features": [
         "mega-menu",
         "fonts",
@@ -1129,10 +1129,10 @@
             ]
         }
     ],
-    "support_url": "https://salla.com/",
+    "support_url": "https://tabaseera.com",
     "description": {
-        "ar": "مجموعة كبيرة من المزايا لدعم تجارتك وتقديم تجربة تسوق مثيرة لعملائك",
-        "en": "A wide range of features to support your business and provide an exciting shopping experience for your customers"
+        "ar": "ثيم تبصرة بتصميم هادئ وفاخر، مخصص لعرض شراشف الصلاة ومنتجات العناية الروحانية بتجربة تسوق أنيقة وسلسة.",
+        "en": "A calm and premium Tabaseera theme designed for prayer garments and spiritual lifestyle products, with an elegant and seamless shopping experience."
     }
 }
 

@@ -93,3 +93,67 @@
 
 @import 'lite-youtube-embed/src/lite-yt-embed.css';
 @import 'mmenu-light/dist/mmenu-light.css';
+/* =================================
+   Tabaseera Header
+   ================================= */
+
+.tabaseera-header-row {
+  position: relative;
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.tabaseera-header-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tabaseera-header-side--start {
+  justify-content: flex-start;
+}
+
+.tabaseera-header-side--end {
+  justify-content: flex-end;
+}
+
+.tabaseera-header-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  margin: 0;
+  padding: 0;
+}
+
+.tabaseera-header-logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 110px;
+  max-height: 54px;
+  object-fit: contain;
+}
+
+.tabaseera-header-cart {
+  margin: 0 !important;
+}
+
+.tabaseera-header-row .sicon-menu {
+  color: var(--main-text-color);
+}
+
+@media (min-width: 1024px) {
+  .tabaseera-header-row {
+    min-height: 88px;
+  }
+
+  .tabaseera-header-logo img {
+    max-width: 135px;
+    max-height: 64px;
+  }
+}
