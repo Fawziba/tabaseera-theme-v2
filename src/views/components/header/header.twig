@@ -29,11 +29,14 @@
         {# Right side: Search then localization #}
         <div class="tabaseera-desktop-header__right">
 
-          <div class="tabaseera-search-trigger">
-            <salla-search
-              data-testid="store-header-search"
-            ></salla-search>
-          </div>
+<button
+  type="button"
+  class="tabaseera-search-button"
+  aria-label="البحث"
+  onclick="salla.event.dispatch('search::open')"
+>
+  <i class="sicon-search"></i>
+</button>
 
           {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
             <div class="tabaseera-localization-trigger">
@@ -182,5 +185,7 @@
       </div>
     </div>
   </nav>
-
+<salla-search
+  data-testid="store-header-search-modal"
+></salla-search>
 </header>

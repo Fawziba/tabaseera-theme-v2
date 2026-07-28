@@ -179,19 +179,32 @@
 
 /* Search trigger */
 
-.tabaseera-search-trigger {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.tabaseera-search-button {
   width: 42px;
   height: 42px;
-  flex: 0 0 42px;
-}
-
-.tabaseera-search-trigger salla-search {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 42px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #1d1d1b;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.tabaseera-search-button:hover {
+  background: #f5f3ef;
+}
+
+.tabaseera-search-button .sicon-search {
+  font-size: 23px;
+  line-height: 1;
 }
 
 /* Localization trigger */
@@ -233,10 +246,54 @@
   min-height: 52px;
 }
 
+/* Center desktop categories */
+
 .tabaseera-desktop-navigation custom-main-menu {
+  display: block;
   width: 100%;
 }
 
+.tabaseera-desktop-navigation custom-main-menu > ul,
+.tabaseera-desktop-navigation custom-main-menu .main-menu,
+.tabaseera-desktop-navigation custom-main-menu .main-menu-list,
+.tabaseera-desktop-navigation custom-main-menu ul.root-level {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+.tabaseera-desktop-navigation custom-main-menu > ul > li,
+.tabaseera-desktop-navigation custom-main-menu .main-menu > li,
+.tabaseera-desktop-navigation custom-main-menu .main-menu-list > li,
+.tabaseera-desktop-navigation custom-main-menu ul.root-level > li {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
+.tabaseera-desktop-navigation custom-main-menu > ul > li > a,
+.tabaseera-desktop-navigation custom-main-menu .main-menu > li > a,
+.tabaseera-desktop-navigation custom-main-menu .main-menu-list > li > a,
+.tabaseera-desktop-navigation custom-main-menu ul.root-level > li > a {
+  min-height: 52px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px !important;
+  white-space: nowrap;
+}
+.tabaseera-desktop-navigation .main-menu {
+  justify-content: center !important;
+  margin-inline: auto !important;
+}
+
+.tabaseera-desktop-navigation .main-menu li {
+  flex-grow: 0 !important;
+}
 /* ==================================================
    Mobile Header
    ================================================== */
