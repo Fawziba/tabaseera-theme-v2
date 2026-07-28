@@ -2,12 +2,12 @@
 | Tabaseera Premium Header
 |
 | Desktop:
-| Search + Language | Centered Logo | User + Cart
-| Categories navigation below
+| Search + Localization | Centered Logo | User + Cart
 |
 | Mobile:
-| Menu | Centered Logo | Language + User + Cart
-| Categories remain inside the side menu
+| Menu | Centered Logo | Localization + User + Cart
+|
+| Announcement bar remains controlled by Salla.
 #}
 
 <header
@@ -15,49 +15,28 @@
   class="store-header tabaseera-header"
 >
 
-  {#
-  | الشريط الإعلاني لا نضيفه هنا ولا نعدله.
-  | يبقى تحت تحكم إعدادات ومحرر سلة.
-  #}
-
   {# =========================================
-     Main Header
+     Desktop Header
      ========================================= #}
   <div
     id="mainnav"
-    class="main-nav-container tabaseera-main-header"
+    class="main-nav-container tabaseera-desktop-header hidden lg:block"
   >
     <div class="container">
 
-      <div class="tabaseera-main-header__inner">
+      <div class="tabaseera-desktop-header__inner">
 
-        {# =====================================
-           Right Side
-           Desktop: Search + Language
-           Mobile: Hamburger Menu
-           ===================================== #}
-        <div class="tabaseera-header-side tabaseera-header-side--right">
+        {# Right side: Search then localization #}
+        <div class="tabaseera-desktop-header__right">
 
-          {# Mobile menu button #}
-          <a
-            data-testid="store-header-mobile-toggle"
-            class="tabaseera-mobile-menu lg:hidden mburger mburger--collapse"
-            href="#mobile-menu"
-            aria-label="فتح القائمة"
-          >
-            <i class="sicon-menu"></i>
-          </a>
-
-          {# Desktop search button/component #}
-          <div class="tabaseera-desktop-search hidden lg:flex">
+          <div class="tabaseera-search-trigger">
             <salla-search
               data-testid="store-header-search"
             ></salla-search>
           </div>
 
-          {# Desktop language and currency #}
           {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-            <div class="tabaseera-desktop-localization hidden lg:flex">
+            <div class="tabaseera-localization-trigger">
               <salla-localization-modal
                 data-testid="store-header-localization"
                 show-trigger
@@ -67,12 +46,10 @@
 
         </div>
 
-        {# =====================================
-           Center Logo
-           ===================================== #}
+        {# Center logo #}
         <a
           data-testid="store-header-logo"
-          class="navbar-brand tabaseera-logo"
+          class="navbar-brand tabaseera-logo tabaseera-logo--desktop"
           href="{{ store.url }}"
           aria-label="{{ store.name }}"
         >
@@ -92,22 +69,8 @@
           {% endif %}
         </a>
 
-        {# =====================================
-           Left Side
-           Desktop: User + Cart
-           Mobile: Language + User + Cart
-           ===================================== #}
-        <div class="tabaseera-header-side tabaseera-header-side--left">
-
-          {# Mobile language and currency #}
-          {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-            <div class="tabaseera-mobile-localization lg:hidden">
-              <salla-localization-modal
-                data-testid="store-header-mobile-localization"
-                show-trigger
-              ></salla-localization-modal>
-            </div>
-          {% endif %}
+        {# Left side: User then cart #}
+        <div class="tabaseera-desktop-header__left">
 
           <salla-user-menu
             data-testid="store-header-user-menu"
@@ -134,14 +97,90 @@
   </div>
 
   {# =========================================
+     Mobile Header
+     ========================================= #}
+  <div class="tabaseera-mobile-header lg:hidden">
+    <div class="container">
+
+      <div class="tabaseera-mobile-header__inner">
+
+        {# Right side: Mobile menu #}
+        <div class="tabaseera-mobile-header__right">
+          <a
+            data-testid="store-header-mobile-toggle"
+            class="tabaseera-mobile-menu mburger mburger--collapse"
+            href="#mobile-menu"
+            aria-label="فتح القائمة"
+          >
+            <i class="sicon-menu"></i>
+          </a>
+        </div>
+
+        {# Center logo #}
+        <a
+          data-testid="store-header-mobile-logo"
+          class="navbar-brand tabaseera-logo tabaseera-logo--mobile"
+          href="{{ store.url }}"
+          aria-label="{{ store.name }}"
+        >
+          <img
+            fetchpriority="high"
+            loading="eager"
+            width="120"
+            height="60"
+            src="{{ store.logo|cdn(240) }}"
+            alt="{{ store.name }} logo"
+          >
+        </a>
+
+        {# Left side: Localization, user and cart #}
+        <div class="tabaseera-mobile-header__left">
+
+          {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+            <div class="tabaseera-mobile-localization">
+              <salla-localization-modal
+                data-testid="store-header-mobile-localization"
+                show-trigger
+              ></salla-localization-modal>
+            </div>
+          {% endif %}
+
+          <salla-user-menu
+            data-testid="store-header-mobile-user-menu"
+            avatar-only
+            show-header
+            show-trigger
+          ></salla-user-menu>
+
+          <salla-cart-summary
+            data-testid="store-header-mobile-cart"
+            class="tabaseera-cart"
+          >
+            <i
+              slot="icon"
+              class="header-btn__icon icon sicon-shopping-bag"
+            ></i>
+          </salla-cart-summary>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  {# =========================================
      Desktop Categories Navigation
      ========================================= #}
-  <div class="tabaseera-desktop-navigation hidden lg:block">
+  <nav
+    class="tabaseera-desktop-navigation hidden lg:block"
+    aria-label="التصنيفات الرئيسية"
+  >
     <div class="container">
       <div class="tabaseera-desktop-navigation__inner">
         <custom-main-menu></custom-main-menu>
       </div>
     </div>
-  </div>
+  </nav>
 
 </header>
