@@ -1,73 +1,27 @@
 {#
 | Tabaseera Premium Header
-| Desktop: Utility bar + Main header + Navigation
-| Mobile: Menu + Centered logo + User and cart
+|
+| Desktop:
+| Search + Language | Centered Logo | User + Cart
+| Categories navigation below
+|
+| Mobile:
+| Menu | Centered Logo | Language + User + Cart
+| Categories remain inside the side menu
 #}
-
-{% set important_links = theme.settings.get('important_links') %}
 
 <header
   data-testid="store-header"
   class="store-header tabaseera-header"
 >
 
-  {# =========================================
-     Desktop utility bar
-     ========================================= #}
-  <div class="tabaseera-utility-bar">
-    <div class="container tabaseera-utility-inner">
-
-  <div class="tabaseera-utility-pages">
-    {% if important_links %}
-      <salla-menu
-        data-testid="store-header-topnav"
-        source="footer"
-        topnav
-      ></salla-menu>
-    {% endif %}
-  </div>
-
-  <div class="tabaseera-utility-search">
-    <salla-search
-      data-testid="store-header-utility-search"
-      inline
-      oval
-      height="38"
-    ></salla-search>
-  </div>
-
-  <div class="tabaseera-utility-meta">
-
-    <salla-contacts
-      data-testid="store-header-contacts"
-      is-header
-    ></salla-contacts>
-
-    {% if store.scope %}
-      <button
-        class="tabaseera-scope-button"
-        type="button"
-        onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})"
-      >
-        <i class="sicon-location"></i>
-        <span>{{ store.scope.name }}</span>
-      </button>
-    {% endif %}
-
-    {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-      <salla-localization-modal
-        data-testid="store-header-localization"
-        show-trigger
-      ></salla-localization-modal>
-    {% endif %}
-
-  </div>
-
-</div>
-  </div>
+  {#
+  | الشريط الإعلاني لا نضيفه هنا ولا نعدله.
+  | يبقى تحت تحكم إعدادات ومحرر سلة.
+  #}
 
   {# =========================================
-     Main header
+     Main Header
      ========================================= #}
   <div
     id="mainnav"
@@ -77,9 +31,14 @@
 
       <div class="tabaseera-main-header__inner">
 
-        {# Right side: Mobile menu / Desktop search #}
-        <div class="tabaseera-header-actions tabaseera-header-actions--start">
+        {# =====================================
+           Right Side
+           Desktop: Search + Language
+           Mobile: Hamburger Menu
+           ===================================== #}
+        <div class="tabaseera-header-side tabaseera-header-side--right">
 
+          {# Mobile menu button #}
           <a
             data-testid="store-header-mobile-toggle"
             class="tabaseera-mobile-menu lg:hidden mburger mburger--collapse"
@@ -89,18 +48,28 @@
             <i class="sicon-menu"></i>
           </a>
 
-          <div class="tabaseera-desktop-search hidden lg:block">
+          {# Desktop search button/component #}
+          <div class="tabaseera-desktop-search hidden lg:flex">
             <salla-search
               data-testid="store-header-search"
-              inline
-              oval
-              height="44"
             ></salla-search>
           </div>
 
+          {# Desktop language and currency #}
+          {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+            <div class="tabaseera-desktop-localization hidden lg:flex">
+              <salla-localization-modal
+                data-testid="store-header-localization"
+                show-trigger
+              ></salla-localization-modal>
+            </div>
+          {% endif %}
+
         </div>
 
-        {# Center logo #}
+        {# =====================================
+           Center Logo
+           ===================================== #}
         <a
           data-testid="store-header-logo"
           class="navbar-brand tabaseera-logo"
@@ -123,8 +92,22 @@
           {% endif %}
         </a>
 
-        {# Left side: User, wishlist and cart #}
-        <div class="tabaseera-header-actions tabaseera-header-actions--end">
+        {# =====================================
+           Left Side
+           Desktop: User + Cart
+           Mobile: Language + User + Cart
+           ===================================== #}
+        <div class="tabaseera-header-side tabaseera-header-side--left">
+
+          {# Mobile language and currency #}
+          {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+            <div class="tabaseera-mobile-localization lg:hidden">
+              <salla-localization-modal
+                data-testid="store-header-mobile-localization"
+                show-trigger
+              ></salla-localization-modal>
+            </div>
+          {% endif %}
 
           <salla-user-menu
             data-testid="store-header-user-menu"
@@ -132,14 +115,6 @@
             show-header
             show-trigger
           ></salla-user-menu>
-
-          <a
-            class="tabaseera-wishlist-button hidden lg:flex"
-            href="{{ link('wishlist') }}"
-            aria-label="المفضلة"
-          >
-            <i class="sicon-heart"></i>
-          </a>
 
           <salla-cart-summary
             data-testid="store-header-cart"
@@ -155,22 +130,11 @@
 
       </div>
 
-      {# Mobile search #}
-      <div class="tabaseera-mobile-search lg:hidden">
-        <salla-search
-          data-testid="store-header-mobile-search"
-          inline
-          oval
-          height="42"
-        ></salla-search>
-      </div>
-
     </div>
   </div>
 
   {# =========================================
-     Desktop categories navigation
-     Hidden completely on mobile
+     Desktop Categories Navigation
      ========================================= #}
   <div class="tabaseera-desktop-navigation hidden lg:block">
     <div class="container">
