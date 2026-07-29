@@ -2,10 +2,10 @@
 | Tabaseera Premium Header
 |
 | Desktop:
-| Search + Localization | Centered Logo | User + Cart
+| Logo | Search | Localization + User + Cart
 |
 | Mobile:
-| Menu | Centered Logo | Localization + User + Cart
+| Menu | Centered Logo | User + Cart
 |
 | Announcement bar remains controlled by Salla.
 #}
@@ -15,9 +15,9 @@
   class="store-header tabaseera-header"
 >
 
-  {# =========================================
+  {# =================================================
      Desktop Header
-     ========================================= #}
+     ================================================= #}
   <div
     id="mainnav"
     class="main-nav-container tabaseera-desktop-header hidden lg:block"
@@ -26,20 +26,59 @@
 
       <div class="tabaseera-desktop-header__inner">
 
-        {# Right side: Search then localization #}
-        <div class="tabaseera-desktop-header__right">
+        {# Logo #}
+        <div class="tabaseera-desktop-header__brand">
 
-<button
-  type="button"
-  class="tabaseera-search-button"
-  aria-label="البحث"
-  onclick="salla.event.dispatch('search::open')"
->
-  <i class="sicon-search"></i>
-</button>
+          <a
+            data-testid="store-header-logo"
+            class="navbar-brand tabaseera-logo tabaseera-logo--desktop"
+            href="{{ store.url }}"
+            aria-label="{{ store.name }}"
+          >
+            <img
+              fetchpriority="high"
+              loading="eager"
+              width="170"
+              height="80"
+              src="{{ store.logo|cdn(300) }}"
+              alt="{{ store.name }} logo"
+            >
+
+            {% if is_page('index') %}
+              <h1 class="sr-only">{{ store.name }}</h1>
+            {% else %}
+              <h2 class="sr-only">{{ store.name }}</h2>
+            {% endif %}
+          </a>
+
+        </div>
+
+        {# Search #}
+        <div class="tabaseera-desktop-header__search">
+
+          <button
+            type="button"
+            class="tabaseera-search-field"
+            aria-label="فتح البحث"
+            onclick="salla.event.dispatch('search::open')"
+          >
+            <i
+              class="sicon-search tabaseera-search-field__icon"
+              aria-hidden="true"
+            ></i>
+
+            <span class="tabaseera-search-field__text">
+              ابحث في منتجات تبصرة
+            </span>
+          </button>
+
+        </div>
+
+        {# Desktop actions #}
+        <div class="tabaseera-desktop-header__actions">
 
           {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-            <div class="tabaseera-localization-trigger">
+            <div class="tabaseera-desktop-localization">
               <salla-localization-modal
                 data-testid="store-header-localization"
                 show-trigger
@@ -47,50 +86,26 @@
             </div>
           {% endif %}
 
-        </div>
+          <div class="tabaseera-header-action">
+            <salla-user-menu
+              data-testid="store-header-user-menu"
+              avatar-only
+              show-header
+              show-trigger
+            ></salla-user-menu>
+          </div>
 
-        {# Center logo #}
-        <a
-          data-testid="store-header-logo"
-          class="navbar-brand tabaseera-logo tabaseera-logo--desktop"
-          href="{{ store.url }}"
-          aria-label="{{ store.name }}"
-        >
-          <img
-            fetchpriority="high"
-            loading="eager"
-            width="180"
-            height="90"
-            src="{{ store.logo|cdn(300) }}"
-            alt="{{ store.name }} logo"
-          >
-
-          {% if is_page('index') %}
-            <h1 class="sr-only">{{ store.name }}</h1>
-          {% else %}
-            <h2 class="sr-only">{{ store.name }}</h2>
-          {% endif %}
-        </a>
-
-        {# Left side: User then cart #}
-        <div class="tabaseera-desktop-header__left">
-
-          <salla-user-menu
-            data-testid="store-header-user-menu"
-            avatar-only
-            show-header
-            show-trigger
-          ></salla-user-menu>
-
-          <salla-cart-summary
-            data-testid="store-header-cart"
-            class="tabaseera-cart"
-          >
-            <i
-              slot="icon"
-              class="header-btn__icon icon sicon-shopping-bag"
-            ></i>
-          </salla-cart-summary>
+          <div class="tabaseera-header-action">
+            <salla-cart-summary
+              data-testid="store-header-cart"
+              class="tabaseera-cart"
+            >
+              <i
+                slot="icon"
+                class="header-btn__icon icon sicon-shopping-bag"
+              ></i>
+            </salla-cart-summary>
+          </div>
 
         </div>
 
@@ -99,27 +114,29 @@
     </div>
   </div>
 
-  {# =========================================
+  {# =================================================
      Mobile Header
-     ========================================= #}
+     ================================================= #}
   <div class="tabaseera-mobile-header lg:hidden">
     <div class="container">
 
       <div class="tabaseera-mobile-header__inner">
 
-        {# Right side: Mobile menu #}
-        <div class="tabaseera-mobile-header__right">
+        {# Mobile menu button #}
+        <div class="tabaseera-mobile-header__menu">
+
           <a
             data-testid="store-header-mobile-toggle"
             class="tabaseera-mobile-menu mburger mburger--collapse"
             href="#mobile-menu"
             aria-label="فتح القائمة"
           >
-            <i class="sicon-menu"></i>
+            <i class="sicon-menu" aria-hidden="true"></i>
           </a>
+
         </div>
 
-        {# Center logo #}
+        {# Mobile logo #}
         <a
           data-testid="store-header-mobile-logo"
           class="navbar-brand tabaseera-logo tabaseera-logo--mobile"
@@ -129,24 +146,15 @@
           <img
             fetchpriority="high"
             loading="eager"
-            width="120"
-            height="60"
+            width="110"
+            height="52"
             src="{{ store.logo|cdn(240) }}"
             alt="{{ store.name }} logo"
           >
         </a>
 
-        {# Left side: Localization, user and cart #}
-        <div class="tabaseera-mobile-header__left">
-
-          {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
-            <div class="tabaseera-mobile-localization">
-              <salla-localization-modal
-                data-testid="store-header-mobile-localization"
-                show-trigger
-              ></salla-localization-modal>
-            </div>
-          {% endif %}
+        {# Mobile actions — no localization #}
+        <div class="tabaseera-mobile-header__actions">
 
           <salla-user-menu
             data-testid="store-header-mobile-user-menu"
@@ -172,20 +180,25 @@
     </div>
   </div>
 
-  {# =========================================
-     Desktop Categories Navigation
-     ========================================= #}
+  {# =================================================
+     Desktop Categories
+     ================================================= #}
   <nav
     class="tabaseera-desktop-navigation hidden lg:block"
     aria-label="التصنيفات الرئيسية"
   >
     <div class="container">
+
       <div class="tabaseera-desktop-navigation__inner">
         <custom-main-menu></custom-main-menu>
       </div>
+
     </div>
   </nav>
-<salla-search
-  data-testid="store-header-search-modal"
-></salla-search>
+
+  {# Salla search modal #}
+  <salla-search
+    data-testid="store-header-search-modal"
+  ></salla-search>
+
 </header>

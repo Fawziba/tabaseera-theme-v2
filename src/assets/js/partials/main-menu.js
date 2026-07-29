@@ -65,30 +65,50 @@ class NavigationMenu extends HTMLElement {
     * @param {String} displayAllText
     * @returns {String}
     */
-    getMobileMenu(menu, displayAllText) {
-        const menuImage = menu.image ? `<img src="${menu.image}" class="rounded-full" width="48" height="48" alt="${menu.title}" />` : '';
+   getMobileMenu(menu, displayAllText) {
+    const menuImage = menu.image
+        ? `<img src="${menu.image}" class="rounded-full" width="48" height="48" alt="${menu.title}" />`
+        : '';
 
-        return `
+    return `
         <li class="lg:hidden text-sm font-bold" ${menu.attrs}>
-            ${!this.hasChildren(menu) ? `
-                <a href="${menu.url}" aria-label="${menu.title || 'category'}" class="text-gray-500 ${menu.image ? '!py-3' : ''}" ${menu.link_attrs}>
-                    ${menuImage}
-                    <span>${menu.title || ''}</span>
-                </a>` :
-                `
-                <span class="${menu.image ? '!py-3' : ''}">
-                    ${menuImage}
-                    ${menu.title}
-                </span>
-                <ul>
-                    <li class="text-sm font-bold">
-                        <a href="${menu.url}" class="text-gray-500">${displayAllText}</a>
-                    </li>
-                    ${menu.children.map((subMenu) => this.getMobileMenu(subMenu, displayAllText)).join('')}
-                </ul>
-            `}
-        </li>`;
-    }
+            ${
+                !this.hasChildren(menu)
+                    ? `
+                        <a
+                            href="${menu.url}"
+                            aria-label="${menu.title || 'category'}"
+                            class="text-gray-500 ${menu.image ? '!py-3' : ''}"
+                            ${menu.link_attrs}
+                        >
+                            ${menuImage}
+                            <span>${menu.title || ''}</span>
+                        </a>
+                    `
+                    : `
+                        <span class="${menu.image ? '!py-3' : ''}">
+                            ${menuImage}
+                            ${menu.title}
+                        </span>
+
+                        <ul>
+                            <li class="text-sm font-bold">
+                                <a href="${menu.url}" class="text-gray-500">
+                                    ${displayAllText}
+                                </a>
+                            </li>
+
+                            ${menu.children
+                                .map((subMenu) =>
+                                    this.getMobileMenu(subMenu, displayAllText)
+                                )
+                                .join('')}
+                        </ul>
+                    `
+            }
+        </li>
+    `;
+}
 
     /**
     * Get the desktop menu
@@ -121,12 +141,12 @@ class NavigationMenu extends HTMLElement {
     * Get the menus
     * @returns {String}
     */
-    getMenus() {
-        return this.menus.map((menu) => `
-            ${this.getMobileMenu(menu, this.displayAllText)}
-            ${this.getDesktopMenu(menu, true)}
-        `).join('\n');
-    }
+getMenus() {
+    return this.menus.map((menu) => `
+        ${this.getMobileMenu(menu, this.displayAllText)}
+        ${this.getDesktopMenu(menu, true)}
+    `).join('\n');
+}
 
     /**
     * Create More dropdown menu
@@ -263,12 +283,13 @@ class NavigationMenu extends HTMLElement {
     * Render the header menu
     */
     render() {
-        this.innerHTML =  `
-        <nav id="mobile-menu" class="mobile-menu">
-            <ul class="main-menu">${this.getMenus()}</ul>
-            <button class="btn--close close-mobile-menu sicon-cancel lg:hidden"></button>
-        </nav>
-        <button class="btn--close-sm close-mobile-menu sicon-cancel hidden"></button>`;
+this.innerHTML = `
+    <nav id="mobile-menu" class="mobile-menu">
+        <ul class="main-menu">${this.getMenus()}</ul>
+        <button class="btn--close close-mobile-menu sicon-cancel lg:hidden"></button>
+    </nav>
+    <button class="btn--close-sm close-mobile-menu sicon-cancel hidden"></button>
+`;
     }
 }
 
