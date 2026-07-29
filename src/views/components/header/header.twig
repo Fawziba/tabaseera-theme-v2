@@ -2,12 +2,12 @@
 | Tabaseera Premium Header
 |
 | Desktop:
-| Logo | Search | Localization + User + Cart
+| Logo right | Search center | Localization + User + Cart left
 |
 | Mobile:
-| Menu | Centered Logo | User + Cart
+| Menu right | Centered Logo | User + Cart left
 |
-| Announcement bar remains controlled by Salla.
+| Search modal is loaded once from master.twig.
 #}
 
 <header
@@ -26,7 +26,7 @@
 
       <div class="tabaseera-desktop-header__inner">
 
-        {# Logo #}
+        {# Right: Logo #}
         <div class="tabaseera-desktop-header__brand">
 
           <a
@@ -53,7 +53,7 @@
 
         </div>
 
-        {# Search #}
+        {# Center: Search button #}
         <div class="tabaseera-desktop-header__search">
 
           <button
@@ -62,19 +62,19 @@
             aria-label="فتح البحث"
             onclick="salla.event.dispatch('search::open')"
           >
+            <span class="tabaseera-search-field__text">
+              ابحث في منتجات تبصرة
+            </span>
+
             <i
               class="sicon-search tabaseera-search-field__icon"
               aria-hidden="true"
             ></i>
-
-            <span class="tabaseera-search-field__text">
-              ابحث في منتجات تبصرة
-            </span>
           </button>
 
         </div>
 
-        {# Desktop actions #}
+        {# Left: Localization, user and cart #}
         <div class="tabaseera-desktop-header__actions">
 
           {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
@@ -122,7 +122,7 @@
 
       <div class="tabaseera-mobile-header__inner">
 
-        {# Mobile menu button #}
+        {# Right: Menu button #}
         <div class="tabaseera-mobile-header__menu">
 
           <a
@@ -136,7 +136,7 @@
 
         </div>
 
-        {# Mobile logo #}
+        {# Absolute centered logo #}
         <a
           data-testid="store-header-mobile-logo"
           class="navbar-brand tabaseera-logo tabaseera-logo--mobile"
@@ -153,7 +153,7 @@
           >
         </a>
 
-        {# Mobile actions — no localization #}
+        {# Left: User and cart only #}
         <div class="tabaseera-mobile-header__actions">
 
           <salla-user-menu
@@ -165,7 +165,7 @@
 
           <salla-cart-summary
             data-testid="store-header-mobile-cart"
-            class="tabaseera-cart"
+            class="tabaseera-cart tabaseera-cart--mobile"
           >
             <i
               slot="icon"
@@ -195,10 +195,5 @@
 
     </div>
   </nav>
-
-  {# Salla search modal #}
-  <salla-search
-    data-testid="store-header-search-modal"
-  ></salla-search>
 
 </header>
