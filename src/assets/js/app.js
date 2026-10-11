@@ -163,13 +163,18 @@ isElementLoaded(selector){
   const drawer = mobileMenu.offcanvas({ position: salla.config.get('theme.is_rtl') ? "right" : 'left' });
 
   this.onClick("a[href='#mobile-menu']", event => {
+    event.preventDefault();
     document.body.classList.add('menu-opened');
-    event.preventDefault() || drawer.close() || drawer.open()
-    
+    if (typeof drawer.open === 'function') {
+      drawer.open();
+    }
   });
   this.onClick(".close-mobile-menu", event => {
+    event.preventDefault();
     document.body.classList.remove('menu-opened');
-    event.preventDefault() || drawer.close()
+    if (typeof drawer.close === 'function') {
+      drawer.close();
+    }
   });
   });
 

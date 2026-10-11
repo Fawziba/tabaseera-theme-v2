@@ -157,10 +157,9 @@ class NavigationMenu extends HTMLElement {
         const mainMenu = this.querySelector('.main-menu');
         if (!mainMenu) return;
 
-        // Check if more menu is enabled from global window variable set in master.twig
-        const isMoreMenuEnabled = window.enable_more_menu;
+        // Handle both real boolean values and string values coming from the template.
+        const isMoreMenuEnabled = window.enable_more_menu === true || String(window.enable_more_menu).toLowerCase() === 'true';
         if (!isMoreMenuEnabled) {
-            // If disabled, keep the menu behavior as original (no More dropdown / overflow handling)
             return;
         }
 
@@ -181,8 +180,9 @@ class NavigationMenu extends HTMLElement {
         const mainMenu = this.querySelector('.main-menu');
         if (!mainMenu) return;
 
-        const container = mainMenu.closest('.container');
-        if (!container) return;
+        const layoutRow = mainMenu.closest('.header-main-row') || mainMenu.closest('.container .flex');
+        const container = layoutRow?.closest('.container') || mainMenu.closest('.container');
+        if (!container || !layoutRow) return;
 
         // Reset menus
         this.visibleMenus = [...this.menus];
@@ -200,19 +200,15 @@ class NavigationMenu extends HTMLElement {
             item.style.display = '';
         });
 
-        // Calculate available width
         const containerWidth = container.offsetWidth;
-        const otherElements = container.querySelector('.flex').children;
+        const rowChildren = Array.from(layoutRow.children).filter((element) => !element.contains(mainMenu));
         let usedWidth = 0;
 
-        // Calculate width used by logo and other elements
-        Array.from(otherElements).forEach(element => {
-            if (!element.contains(mainMenu)) {
-                usedWidth += element.offsetWidth;
-            }
+        rowChildren.forEach((element) => {
+            usedWidth += element.offsetWidth;
         });
 
-        const availableWidth = containerWidth - usedWidth - 300; // 300px buffer for More dropdown
+        const availableWidth = Math.max(containerWidth - usedWidth - 96, 220);
         let currentWidth = 0;
         let visibleCount = 0;
 

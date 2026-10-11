@@ -77,6 +77,27 @@
   }
 }
 
+.header-main-row {
+  @apply relative flex items-center justify-between min-h-[68px] lg:min-h-[84px];
+}
+
+.header-main-left,
+.header-main-right {
+  @apply flex items-center min-w-0;
+}
+
+.header-main-left {
+  @apply flex-1;
+}
+
+.header-main-right {
+  @apply justify-end;
+}
+
+custom-main-menu {
+  @apply block min-w-0 flex-1;
+}
+
 .menu-item {
   @apply flex items-center px-6 py-2.5 sm:text-sm text-gray-500 transition-colors duration-300 hover:bg-gray-200/30;
 
@@ -143,7 +164,8 @@
 }
 
 .navbar-brand {
-  @apply items-center flex my-2 lg:my-0;
+  @apply absolute left-1/2 top-1/2 flex items-center my-2 -translate-x-1/2 -translate-y-1/2 lg:static lg:translate-x-0 lg:translate-y-0 lg:my-0;
+  z-index: 1;
 
   img {
     @apply w-auto max-h-12 max-w-[100px] xs:max-w-[170px];
