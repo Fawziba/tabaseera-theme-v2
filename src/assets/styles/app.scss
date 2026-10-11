@@ -93,3 +93,359 @@
 
 @import 'lite-youtube-embed/src/lite-yt-embed.css';
 @import 'mmenu-light/dist/mmenu-light.css';
+/* ==================================================
+   Tabaseera Premium Header
+   ================================================== */
+
+.tabaseera-header {
+  position: relative;
+  z-index: 40;
+  width: 100%;
+  background: #fff;
+  color: #171714;
+}
+
+.tabaseera-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.tabaseera-logo img {
+  display: block;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ==================================================
+   Desktop
+   ================================================== */
+
+.tabaseera-desktop-header {
+  background: #fff;
+}
+
+.tabaseera-desktop-header__inner {
+  min-height: 94px;
+  display: grid;
+  grid-template-columns:
+    minmax(210px, 1fr)
+    minmax(440px, 1.8fr)
+    minmax(240px, 1fr);
+  align-items: center;
+  column-gap: 38px;
+}
+
+/* Right: Logo */
+
+.tabaseera-desktop-header__brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.tabaseera-logo--desktop img {
+  max-width: 160px;
+  max-height: 70px;
+}
+
+/* Center: Search */
+
+.tabaseera-desktop-header__search {
+  min-width: 0;
+  width: 100%;
+}
+
+.tabaseera-search-field {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 18px;
+  border: 1px solid rgba(23, 23, 20, 0.18);
+  border-radius: 4px;
+  background: #faf9f6;
+  color: #171714;
+  text-align: right;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.tabaseera-search-field:hover {
+  border-color: rgba(23, 23, 20, 0.35);
+  background: #fff;
+}
+
+.tabaseera-search-field:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(23, 23, 20, 0.06);
+}
+
+.tabaseera-search-field__text {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(23, 23, 20, 0.52);
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tabaseera-search-field__icon {
+  flex: 0 0 auto;
+  color: #171714;
+  font-size: 20px;
+}
+
+/* Left: Actions */
+
+.tabaseera-desktop-header__actions {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.tabaseera-header-action,
+.tabaseera-desktop-localization {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tabaseera-desktop-header__actions salla-user-menu,
+.tabaseera-desktop-header__actions salla-cart-summary,
+.tabaseera-desktop-header__actions salla-localization-modal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+/* ==================================================
+   Desktop categories
+   ================================================== */
+
+.tabaseera-desktop-navigation {
+  min-height: 56px;
+  background: #fff;
+  border-top: 1px solid rgba(23, 23, 20, 0.07);
+  border-bottom: 1px solid rgba(23, 23, 20, 0.08);
+}
+
+.tabaseera-desktop-navigation__inner {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tabaseera-desktop-navigation custom-main-menu {
+  width: 100%;
+}
+
+.tabaseera-desktop-navigation .main-menu {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.tabaseera-desktop-navigation .main-menu li.root-level {
+  display: inline-flex;
+  align-items: center;
+}
+
+.tabaseera-desktop-navigation .main-menu li.root-level > a {
+  min-height: 55px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  color: #171714;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ==================================================
+   Mobile
+   ================================================== */
+
+@media only screen and (max-width: 1023px) {
+  .tabaseera-mobile-header {
+    position: relative;
+    background: #fff;
+    border-bottom: 1px solid rgba(23, 23, 20, 0.09);
+  }
+
+  .tabaseera-mobile-header .container {
+    padding-inline: 14px;
+  }
+
+  .tabaseera-mobile-header__inner {
+    position: relative;
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Right side */
+
+  .tabaseera-mobile-header__menu {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: auto;
+    display: flex;
+    align-items: center;
+    transform: translateY(-50%);
+  }
+
+  .tabaseera-mobile-menu {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    color: #171714;
+    font-size: 24px;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  /* True center logo */
+
+  .tabaseera-logo--mobile {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  .tabaseera-logo--mobile img {
+    max-width: 104px;
+    max-height: 46px;
+  }
+
+  /* Left side */
+
+  .tabaseera-mobile-header__actions {
+    position: absolute;
+    top: 50%;
+    right: auto;
+    left: 0;
+    display: grid;
+    grid-template-columns: 40px 40px;
+    align-items: center;
+    gap: 2px;
+    transform: translateY(-50%);
+  }
+
+  .tabaseera-mobile-header__actions salla-user-menu,
+  .tabaseera-mobile-header__actions salla-cart-summary {
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    max-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .tabaseera-mobile-header__actions .header-btn__icon {
+    margin: 0 !important;
+    font-size: 21px !important;
+  }
+
+  /*
+   * Prevent an accidental mobile localization trigger from appearing,
+   * even if it is injected elsewhere inside the header.
+   */
+
+  .tabaseera-header salla-localization-modal,
+  .tabaseera-header [data-testid*="localization"] {
+    display: none !important;
+  }
+}
+
+@media only screen and (min-width: 1024px) {
+  .tabaseera-desktop-header salla-localization-modal,
+  .tabaseera-desktop-header [data-testid*="localization"] {
+    display: inline-flex !important;
+  }
+}
+
+@media only screen and (min-width: 1024px) and (max-width: 1199px) {
+  .tabaseera-desktop-header__inner {
+    grid-template-columns:
+      minmax(170px, 0.8fr)
+      minmax(340px, 1.5fr)
+      minmax(220px, 0.8fr);
+    column-gap: 24px;
+  }
+
+  .tabaseera-logo--desktop img {
+    max-width: 145px;
+  }
+
+  .tabaseera-desktop-navigation .main-menu li.root-level > a {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+}
+
+@media only screen and (max-width: 380px) {
+  .tabaseera-mobile-header .container {
+    padding-inline: 10px;
+  }
+
+  .tabaseera-mobile-header__inner {
+    min-height: 64px;
+  }
+
+  .tabaseera-logo--mobile img {
+    max-width: 92px;
+    max-height: 42px;
+  }
+
+  .tabaseera-mobile-header__actions {
+    grid-template-columns: 37px 37px;
+  }
+
+  .tabaseera-mobile-header__actions salla-user-menu,
+  .tabaseera-mobile-header__actions salla-cart-summary {
+    width: 37px;
+    min-width: 37px;
+    max-width: 37px;
+  }
+
+  .tabaseera-mobile-menu {
+    width: 40px;
+    height: 40px;
+  }
+}

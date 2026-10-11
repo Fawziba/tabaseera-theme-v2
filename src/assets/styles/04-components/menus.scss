@@ -1,7 +1,9 @@
+// ==================================================
+// Main Menu — Desktop
+// ==================================================
 
-// Main Menu
-.main-menu > li > a[href*="offer"]{
-  @apply text-red-800
+.main-menu > li > a[href*="offer"] {
+  @apply text-red-800;
 }
 
 custom-main-menu,
@@ -11,50 +13,50 @@ custom-main-menu,
 
 @media only screen and (min-width: 1024px) {
   .main-menu {
-    @apply hidden lg:flex flex-wrap items-center mx-6 pt-8 pb-0;
+    @apply hidden lg:flex flex-wrap items-center justify-center w-full mx-auto pt-0 pb-0;
 
     .fixed-pinned & {
       padding-top: 0;
       padding-bottom: 0;
     }
 
-    li{
-      > a{
-        @apply flex justify-between items-center transition duration-300 p-3 text-sm hover:text-primary hover:no-underline; 
+    li {
+      > a {
+        @apply flex justify-between items-center transition duration-300 p-3 text-sm hover:text-primary hover:no-underline;
       }
 
-      &.root-level{
+      &.root-level {
         @apply inline-block;
-        
-        > a{
-          @apply font-bold pt-0 pb-8;
+
+        > a {
+          @apply font-bold pt-0 pb-0;
         }
       }
     }
 
-    > .has-children:hover > a{
+    > .has-children:hover > a {
       color: var(--color-primary);
     }
 
-    .has-children{
+    .has-children {
       li a:hover,
-      .has-children:hover > a{
+      .has-children:hover > a {
         color: var(--color-primary);
         @apply bg-gray-200/20;
       }
 
-      > a:after{
-        font-family: 'sallaicons';
+      > a::after {
+        font-family: "sallaicons";
         content: "\e970";
         @apply inline-block transition-transform duration-300 self-end mx-0.5 text-lg opacity-50 leading-4;
       }
 
       &.root-level {
-        > a:after{
+        > a::after {
           content: "\e96e";
         }
 
-        &:hover > a:after{
+        &:hover > a::after {
           opacity: 1;
           transform: scaleY(-1);
         }
@@ -69,12 +71,12 @@ custom-main-menu,
         right: 100%;
 
         [dir="ltr"] & {
-          left: 100%;
           right: auto;
+          left: 100%;
         }
       }
 
-      .s-product-card-entry{
+      .s-product-card-entry {
         @apply border border-gray-100;
       }
 
@@ -83,17 +85,17 @@ custom-main-menu,
       }
 
       li.mega-menu .container {
-        ul{
+        ul {
           @apply p-0 m-0 border-none;
         }
-  
-        > div{
+
+        > div {
           @apply hidden;
         }
       }
     }
 
-    .change-menu-dir .sub-menu  .sub-menu {
+    .change-menu-dir .sub-menu .sub-menu {
       @apply rtl:left-full rtl:right-auto ltr:right-full ltr:left-auto;
     }
 
@@ -105,7 +107,6 @@ custom-main-menu,
       }
     }
 
-    // More dropdown specific styles
     #more-menu-dropdown {
       @apply flex-shrink-0;
 
@@ -113,17 +114,14 @@ custom-main-menu,
         @apply whitespace-nowrap;
       }
 
-      // Make the More dropdown scrollable if it becomes taller than the viewport
       > .sub-menu {
         max-height: 70vh;
         overflow-y: auto;
-      }
 
-      // Keep deeper levels visible inside the same column (no fly-out)
-      > .sub-menu {
         .sub-menu {
           @apply static opacity-0 invisible transform-none shadow-none border-0 m-0 p-0 bg-transparent max-h-0 overflow-hidden transition-[max-height,opacity,visibility] duration-200 ease-in;
-          transition-duration: 250ms, 200ms, 200ms; 
+
+          transition-duration: 250ms, 200ms, 200ms;
         }
 
         li.has-children {
@@ -139,7 +137,6 @@ custom-main-menu,
           }
         }
 
-        // Indent nested lists for readability
         .sub-menu > ul {
           @apply rtl:pr-4 ltr:pl-4;
         }
@@ -147,110 +144,185 @@ custom-main-menu,
     }
   }
 
-  .main-menu .sub-menu ul > li:not(:first-child) > .sub-menu{
+  .main-menu .sub-menu ul > li:not(:first-child) > .sub-menu {
+    border: none;
     border-top-right-radius: 0.375rem;
     border-top-left-radius: 0.375rem;
-    border: none;
   }
 }
+
+// ==================================================
+// ==================================================
 // Mobile Slide Menu
-@media only screen and (max-width: 1024px) {
-  .filters-opened{
-    .close-filters{
-      display: block !important;
-    }
-  } 
-  .menu-opened{
-    .btn--close-sm.close-mobile-menu{
-      display: block !important;
-    }
+// ==================================================
+
+@media only screen and (max-width: 1023px) {
+  /*
+   * Drawer panel
+   */
+
+  .mm-ocd__content {
+    width: min(84vw, 420px) !important;
+    max-width: 420px !important;
+    overflow: visible !important;
+    background: #fff;
+    box-shadow: -10px 0 35px rgba(0, 0, 0, 0.1);
   }
+
+  .mm-ocd__backdrop {
+    background: rgba(0, 0, 0, 0.54) !important;
+    backdrop-filter: blur(2px);
+  }
+
+  /*
+   * Allow the close button to extend outside the white drawer.
+   */
+
   .mobile-menu {
-      display: none;
-      @apply lg:hidden overflow-hidden;
-  }
-  .mm-ocd__content{
-    overflow-y: auto;
-  }
-  .mm-ocd-opened {
-    .mobile-menu {
-      display: block;
-    }
-
-    @media (max-width: 480px) {
-      .btn--close-sm {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-        z-index: 99999999;
-      }
-    }
-  }
-
-  .mm-spn.mm-spn--light {
-    color: #000;
-    background: #ffffff;
+    position: relative !important;
+    overflow: visible !important;
   }
 
   .mm-spn {
-    ul.main-menu li:before{
-      @apply w-2 h-2; 
-    }
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
 
-    &.mm-spn--navbar{
-      &:after {
-        @apply transition-all duration-300 rtl:pr-12 ltr:pl-12 text-start opacity-90 font-bold;
-      }
+  .mm-spn.mm-spn--light {
+    color: #171714;
+    background: #fff;
+  }
 
-      &.mm-spn--main{
-        &:after{
-          @apply rtl:pr-3 ltr:pl-3;
-        }
-      }
-    }
+  /*
+   * Menu list
+   */
 
-    &.mm-spn--navbar:before {
-      [dir="rtl"] & {
-        transform: rotate(135deg) translateY(77%);
-        right: var(--mm-spn-item-indent);
-        left: auto;
-      }
-    }
+  .mm-spn ul.main-menu {
+    padding-top: 18px;
+    background: #fff;
+  }
 
-    li {
-      a,
-      > span {
-		padding: 18px;
-		@apply flex items-center gap-4;
-	  }
+  .mm-spn.mm-spn--navbar::after {
+    padding-right: 16px;
+    padding-left: 16px;
+    color: #171714;
+    font-weight: 600;
+    text-align: right;
+    opacity: 1;
+  }
 
-	  img{
-		@apply w-12 h-12 object-cover bg-[#f5f7f9] pointer-events-none;
-	  }
+  .mm-spn li {
+    margin-inline: 22px;
+  }
 
-      a span{
-        padding: 0;
-      }
+  .mm-spn li a,
+  .mm-spn li > span {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 2px;
+    color: #171714;
+    font-size: 15px;
+    font-weight: 500;
+  }
 
-      &:before {
-        [dir="rtl"] & {
-          width: 6px;
-          height: 6px;
-          top: 50%;
-          left: 25px;
-          left: calc(var(--mm-spn-item-height) / 2);
-          right: auto;
-          border-bottom: 1px solid;
-          border-left: 1px solid;
-          border-right: none;
-          border-top: none;
-        }
-      }
+  .mm-spn li img {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #f5f5f3;
+    pointer-events: none;
+  }
 
-      &:after {
-        width: 100%;
-        border-color: var(--infinte-color);
-      }
-    }
+  .mm-spn li::after {
+    width: 100%;
+    border-color: rgba(23, 23, 20, 0.11);
+  }
+
+  /*
+   * Use the real internal button already rendered by main-menu.js.
+   *
+   * Arabic drawer opens from the right, so the button sits outside
+   * its left edge over the dark backdrop.
+   */
+
+  .mobile-menu .btn--close.close-mobile-menu {
+    position: absolute !important;
+    top: 16px !important;
+    right: auto !important;
+    left: -54px !important;
+    z-index: 999999 !important;
+
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.65) !important;
+    border-radius: 50% !important;
+
+    background: rgba(0, 0, 0, 0.64) !important;
+    color: #fff !important;
+
+    font-size: 18px !important;
+    line-height: 1 !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+
+    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(6px);
+  }
+
+  /*
+   * Hide the unused secondary external button.
+   */
+
+  .btn--close-sm.close-mobile-menu {
+    display: none !important;
+  }
+
+  /*
+   * LTR support.
+   */
+
+  [dir="ltr"] .mobile-menu .btn--close.close-mobile-menu {
+    right: -54px !important;
+    left: auto !important;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .mm-ocd__content {
+    width: 82vw !important;
+  }
+
+  .mm-spn li {
+    margin-inline: 18px;
+  }
+
+  .mobile-menu .btn--close.close-mobile-menu {
+    top: 14px !important;
+    left: -50px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+  }
+
+  [dir="ltr"] .mobile-menu .btn--close.close-mobile-menu {
+    right: -50px !important;
+    left: auto !important;
   }
 }
